@@ -1,0 +1,2402 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Power Fitness Gym | Jaipur's Strongest Community</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #070707;
+        --bg2: #101010;
+        --card: #151515;
+        --red: #ff3b30;
+        --red2: #ff5b50;
+        --white: #f5f5f5;
+        --muted: #a2a2a2;
+        --line: rgba(255, 255, 255, 0.09);
+        --green: #35e68b;
+        --gold: #ffc857;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--white);
+        font-family: Inter, sans-serif;
+        overflow-x: hidden;
+      }
+
+      body:before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.035;
+        z-index: 9999;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        width: 100%;
+        display: block;
+      }
+
+      .container {
+        width: min(1180px, 92%);
+        margin: auto;
+      }
+
+      section {
+        position: relative;
+        padding: 110px 0;
+      }
+
+      .section-tag {
+        color: var(--red);
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        font-size: 12px;
+        font-weight: 800;
+        margin-bottom: 15px;
+      }
+
+      .section-title {
+        font-family: "Barlow Condensed", sans-serif;
+        text-transform: uppercase;
+        font-size: clamp(48px, 7vw, 92px);
+        line-height: 0.88;
+        letter-spacing: -2px;
+      }
+
+      .section-title span {
+        color: var(--red);
+      }
+
+      .btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 17px 28px;
+        border-radius: 4px;
+        border: 1px solid transparent;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: 0.35s;
+        overflow: hidden;
+      }
+
+      .btn:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        transform: translateX(-110%);
+        background: rgba(255, 255, 255, 0.18);
+        transition: 0.4s;
+      }
+
+      .btn:hover:before {
+        transform: translateX(110%);
+      }
+
+      .btn span {
+        position: relative;
+        z-index: 1;
+      }
+
+      .btn-primary {
+        background: var(--red);
+        color: #fff;
+        box-shadow: 0 12px 40px rgba(255, 59, 48, 0.2);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 18px 55px rgba(255, 59, 48, 0.35);
+      }
+
+      .btn-outline {
+        border-color: rgba(255, 255, 255, 0.25);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .btn-outline:hover {
+        border-color: var(--red);
+        color: var(--red);
+      }
+
+      .cursor {
+        position: fixed;
+        width: 20px;
+        height: 20px;
+        border: 1px solid var(--red);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 10000;
+        transform: translate(-50%, -50%);
+        transition:
+          transform 0.1s,
+          width 0.2s,
+          height 0.2s;
+        mix-blend-mode: difference;
+      }
+
+      .cursor-dot {
+        position: fixed;
+        width: 5px;
+        height: 5px;
+        background: var(--red);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 10001;
+        transform: translate(-50%, -50%);
+      }
+
+      .preloader {
+        position: fixed;
+        inset: 0;
+        background: #050505;
+        z-index: 100000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+      }
+
+      .preloader-logo {
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 900;
+        font-size: 70px;
+        text-transform: uppercase;
+        letter-spacing: -3px;
+      }
+
+      .preloader-logo span {
+        color: var(--red);
+      }
+
+      .loader-line {
+        width: 200px;
+        height: 2px;
+        background: #222;
+        margin-top: 25px;
+        overflow: hidden;
+      }
+
+      .loader-line i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: var(--red);
+        animation: load 1.5s ease forwards;
+      }
+
+      @keyframes load {
+        to {
+          width: 100%;
+        }
+      }
+
+      /* NAV */
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        padding: 22px 0;
+        transition: 0.4s;
+      }
+
+      .nav.scrolled {
+        background: rgba(5, 5, 5, 0.82);
+        backdrop-filter: blur(18px);
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-inner {
+        width: min(1250px, 94%);
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 27px;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: -1px;
+      }
+
+      .logo-mark {
+        width: 34px;
+        height: 34px;
+        background: var(--red);
+        display: grid;
+        place-items: center;
+        clip-path: polygon(0 0, 100% 0, 72% 100%, 0 100%);
+        color: #fff;
+        font-size: 19px;
+      }
+
+      .logo small {
+        display: block;
+        font-family: Inter, sans-serif;
+        font-size: 7px;
+        letter-spacing: 3px;
+        color: #888;
+        margin-top: -3px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 35px;
+        align-items: center;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: #bbb;
+        transition: 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: #fff;
+      }
+
+      .menu {
+        display: none;
+        border: 0;
+        background: none;
+        color: #fff;
+        font-size: 25px;
+      }
+
+      /* HERO */
+      .hero {
+        min-height: 100vh;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(
+            90deg,
+            #050505 5%,
+            rgba(5, 5, 5, 0.82) 35%,
+            rgba(5, 5, 5, 0.25) 75%,
+            #050505
+          ),
+          linear-gradient(0deg, #050505 0%, transparent 25%, rgba(0, 0, 0, 0.3));
+      }
+
+      .hero-image {
+        position: absolute;
+        inset: 0;
+        background-image: url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2200&q=90");
+        background-size: cover;
+        background-position: center;
+        transform: scale(1.08);
+        animation: heroZoom 12s ease forwards;
+        opacity: 0.82;
+      }
+
+      @keyframes heroZoom {
+        to {
+          transform: scale(1);
+        }
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        width: min(1180px, 92%);
+        margin: auto;
+        padding-top: 80px;
+      }
+
+      .hero-kicker {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-transform: uppercase;
+        font-size: 11px;
+        letter-spacing: 4px;
+        font-weight: 800;
+        color: #ddd;
+        margin-bottom: 22px;
+        animation: fadeUp 0.8s 0.5s both;
+      }
+
+      .hero-kicker i {
+        width: 35px;
+        height: 2px;
+        background: var(--red);
+      }
+
+      .hero h1 {
+        font-family: "Barlow Condensed", sans-serif;
+        text-transform: uppercase;
+        font-size: clamp(75px, 12vw, 165px);
+        line-height: 0.76;
+        letter-spacing: -5px;
+        max-width: 950px;
+        animation: fadeUp 0.9s 0.65s both;
+      }
+
+      .hero h1 em {
+        color: var(--red);
+        font-style: normal;
+      }
+
+      .hero-sub {
+        max-width: 510px;
+        margin-top: 32px;
+        color: #c2c2c2;
+        line-height: 1.8;
+        font-size: 15px;
+        animation: fadeUp 0.9s 0.8s both;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 12px;
+        margin-top: 35px;
+        animation: fadeUp 0.9s 0.95s both;
+      }
+
+      .hero-stats {
+        display: flex;
+        gap: 55px;
+        margin-top: 70px;
+        animation: fadeUp 0.9s 1.1s both;
+      }
+
+      .stat strong {
+        display: block;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 44px;
+        line-height: 1;
+      }
+
+      .stat span {
+        color: #888;
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .hero-side {
+        position: absolute;
+        right: 30px;
+        bottom: 40px;
+        writing-mode: vertical-rl;
+        color: #777;
+        font-size: 9px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+      }
+
+      .scroll-indicator {
+        position: absolute;
+        bottom: 35px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 1px;
+        height: 55px;
+        background: #444;
+      }
+
+      .scroll-indicator:after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1px;
+        height: 18px;
+        background: var(--red);
+        animation: scrollLine 1.5s infinite;
+      }
+
+      @keyframes scrollLine {
+        0% {
+          transform: translateY(0);
+        }
+        100% {
+          transform: translateY(55px);
+        }
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(35px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* MARQUEE */
+      .marquee {
+        overflow: hidden;
+        background: var(--red);
+        color: #080808;
+        padding: 16px 0;
+        transform: rotate(-1.5deg) scale(1.03);
+        margin: -12px 0;
+        z-index: 5;
+      }
+
+      .marquee-track {
+        display: flex;
+        width: max-content;
+        animation: marquee 20s linear infinite;
+      }
+
+      .marquee-item {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 35px;
+        font-weight: 900;
+        text-transform: uppercase;
+        padding: 0 25px;
+      }
+
+      .marquee-item span {
+        opacity: 0.45;
+      }
+
+      @keyframes marquee {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* INTRO */
+      .intro {
+        background: #090909;
+      }
+
+      .intro-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 100px;
+        align-items: center;
+      }
+
+      .intro-copy p {
+        color: #999;
+        line-height: 1.9;
+        margin: 30px 0;
+        max-width: 500px;
+      }
+
+      .intro-card {
+        position: relative;
+        min-height: 520px;
+      }
+
+      .intro-image {
+        position: absolute;
+        width: 75%;
+        height: 90%;
+        right: 0;
+        top: 0;
+        overflow: hidden;
+      }
+
+      .intro-image img {
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.8s;
+      }
+
+      .intro-card:hover img {
+        transform: scale(1.07);
+      }
+
+      .intro-outline {
+        position: absolute;
+        width: 75%;
+        height: 90%;
+        left: 0;
+        bottom: 0;
+        border: 1px solid var(--red);
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      .experience-badge {
+        position: absolute;
+        bottom: 30px;
+        left: 20px;
+        z-index: 4;
+        width: 145px;
+        height: 145px;
+        border-radius: 50%;
+        background: var(--red);
+        display: grid;
+        place-items: center;
+        text-align: center;
+        font-family: "Barlow Condensed", sans-serif;
+        text-transform: uppercase;
+        font-size: 18px;
+        line-height: 0.9;
+        font-weight: 800;
+        transform: rotate(-10deg);
+      }
+
+      /* SERVICES */
+      .services {
+        background: #050505;
+      }
+
+      .service-grid {
+        margin-top: 60px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border-top: 1px solid var(--line);
+        border-left: 1px solid var(--line);
+      }
+
+      .service {
+        min-height: 330px;
+        padding: 35px;
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        position: relative;
+        overflow: hidden;
+        transition: 0.5s;
+      }
+
+      .service:before {
+        content: "";
+        position: absolute;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background: var(--red);
+        filter: blur(80px);
+        opacity: 0;
+        right: -80px;
+        bottom: -80px;
+        transition: 0.5s;
+      }
+
+      .service:hover {
+        background: #111;
+        transform: translateY(-7px);
+      }
+
+      .service:hover:before {
+        opacity: 0.25;
+      }
+
+      .service-number {
+        color: #555;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 17px;
+      }
+
+      .service-icon {
+        font-size: 42px;
+        margin: 55px 0 25px;
+      }
+
+      .service h3 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 30px;
+        text-transform: uppercase;
+      }
+
+      .service p {
+        color: #777;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-top: 12px;
+      }
+
+      /* STATS */
+      .stats-section {
+        padding: 70px 0;
+        background: var(--red);
+        color: #080808;
+      }
+
+      .big-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+
+      .big-stat {
+        border-right: 1px solid rgba(0, 0, 0, 0.2);
+        padding: 10px 25px;
+      }
+
+      .big-stat:last-child {
+        border: 0;
+      }
+
+      .big-stat strong {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 75px;
+        line-height: 0.8;
+      }
+
+      .big-stat p {
+        margin-top: 18px;
+        text-transform: uppercase;
+        font-size: 10px;
+        letter-spacing: 2px;
+        font-weight: 800;
+      }
+
+      /* PROGRAMS */
+      .programs {
+        background: #0a0a0a;
+      }
+
+      .programs-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 40px;
+      }
+
+      .programs-head p {
+        max-width: 380px;
+        color: #777;
+        line-height: 1.8;
+      }
+
+      .program-grid {
+        margin-top: 55px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .program {
+        height: 500px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .program img {
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(100%);
+        transition: 0.8s;
+      }
+
+      .program:hover img {
+        filter: grayscale(0);
+        transform: scale(1.08);
+      }
+
+      .program-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(0deg, rgba(0, 0, 0, 0.9), transparent 65%);
+      }
+
+      .program-info {
+        position: absolute;
+        bottom: 30px;
+        left: 30px;
+        right: 30px;
+      }
+
+      .program-info small {
+        color: var(--red);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 800;
+      }
+
+      .program-info h3 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 45px;
+        text-transform: uppercase;
+        margin: 5px 0;
+      }
+
+      /* MEMBERSHIP */
+      .membership {
+        background: #050505;
+      }
+
+      .price-grid {
+        margin-top: 60px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        align-items: stretch;
+      }
+
+      .price-card {
+        background: #111;
+        border: 1px solid var(--line);
+        padding: 40px;
+        position: relative;
+        transition: 0.4s;
+      }
+
+      .price-card.featured {
+        border-color: var(--red);
+        transform: translateY(-15px);
+        background: linear-gradient(145deg, #171717, #0e0e0e);
+      }
+
+      .popular {
+        position: absolute;
+        top: 0;
+        right: 0;
+        padding: 8px 14px;
+        background: var(--red);
+        color: #fff;
+        font-size: 9px;
+        letter-spacing: 2px;
+        font-weight: 800;
+      }
+
+      .price-card h3 {
+        font-family: "Barlow Condensed", sans-serif;
+        text-transform: uppercase;
+        font-size: 32px;
+      }
+
+      .price {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 65px;
+        margin: 25px 0;
+      }
+
+      .price span {
+        font-family: Inter, sans-serif;
+        font-size: 12px;
+        color: #777;
+      }
+
+      .features {
+        list-style: none;
+        border-top: 1px solid var(--line);
+        padding-top: 20px;
+        margin-bottom: 30px;
+      }
+
+      .features li {
+        color: #999;
+        font-size: 12px;
+        padding: 11px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .features li:before {
+        content: "✓";
+        color: var(--red);
+        margin-right: 10px;
+      }
+
+      /* TESTIMONIAL */
+      .testimonials {
+        background: #0b0b0b;
+        overflow: hidden;
+      }
+
+      .testimonial-wrap {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 80px;
+        align-items: center;
+      }
+
+      .rating {
+        font-size: 50px;
+        font-family: "Barlow Condensed", sans-serif;
+      }
+
+      .stars {
+        color: var(--gold);
+        letter-spacing: 3px;
+        margin: 10px 0;
+      }
+
+      .review {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: clamp(35px, 4vw, 58px);
+        line-height: 1;
+        text-transform: uppercase;
+      }
+
+      .reviewer {
+        margin-top: 30px;
+        color: #777;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .review-slider {
+        position: relative;
+        min-height: 300px;
+      }
+
+      .review-item {
+        display: none;
+      }
+
+      .review-item.active {
+        display: block;
+        animation: fadeUp 0.5s;
+      }
+
+      .slider-dots {
+        display: flex;
+        gap: 7px;
+        margin-top: 30px;
+      }
+
+      .slider-dots button {
+        width: 35px;
+        height: 3px;
+        border: 0;
+        background: #333;
+        cursor: pointer;
+      }
+
+      .slider-dots button.active {
+        background: var(--red);
+      }
+
+      /* GALLERY */
+      .gallery {
+        padding-bottom: 0;
+      }
+
+      .gallery-grid {
+        margin-top: 55px;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr 0.8fr;
+        grid-template-rows: 300px 300px;
+        gap: 8px;
+      }
+
+      .gallery-item {
+        overflow: hidden;
+        position: relative;
+      }
+
+      .gallery-item:first-child {
+        grid-row: span 2;
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: saturate(0.7);
+        transition: 0.8s;
+      }
+
+      .gallery-item:hover img {
+        transform: scale(1.08);
+        filter: saturate(1);
+      }
+
+      .gallery-item:after {
+        content: "POWER FITNESS";
+        position: absolute;
+        bottom: 15px;
+        left: 15px;
+        font-size: 8px;
+        letter-spacing: 3px;
+        opacity: 0.6;
+      }
+
+      /* CTA */
+      .cta {
+        margin-top: 100px;
+        padding: 120px 0;
+        overflow: hidden;
+        background:
+          linear-gradient(90deg, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.55)),
+          url("https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=2200&q=85")
+            center/cover fixed;
+      }
+
+      .cta-content {
+        text-align: center;
+        max-width: 850px;
+        margin: auto;
+      }
+
+      .cta h2 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: clamp(65px, 10vw, 130px);
+        text-transform: uppercase;
+        line-height: 0.8;
+      }
+
+      .cta h2 span {
+        color: var(--red);
+      }
+
+      .cta p {
+        color: #aaa;
+        max-width: 520px;
+        margin: 30px auto;
+        line-height: 1.8;
+      }
+
+      /* LEAD FORM */
+      .lead-section {
+        background: #0b0b0b;
+      }
+
+      .lead-grid {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 70px;
+        align-items: center;
+      }
+
+      .lead-copy p {
+        color: #888;
+        line-height: 1.8;
+        margin: 25px 0;
+        max-width: 430px;
+      }
+
+      .lead-perks {
+        display: grid;
+        gap: 12px;
+      }
+
+      .lead-perk {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        color: #aaa;
+        font-size: 12px;
+      }
+
+      .lead-perk b {
+        width: 28px;
+        height: 28px;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 59, 48, 0.12);
+        color: var(--red);
+        border: 1px solid rgba(255, 59, 48, 0.25);
+      }
+
+      .form-box {
+        background: #111;
+        border: 1px solid var(--line);
+        padding: 40px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+      }
+
+      .form-box h3 {
+        font-family: "Barlow Condensed", sans-serif;
+        text-transform: uppercase;
+        font-size: 35px;
+        margin-bottom: 25px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .field {
+        margin-bottom: 12px;
+      }
+
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        background: #080808;
+        border: 1px solid #292929;
+        color: #fff;
+        padding: 17px;
+        outline: none;
+        font-family: Inter, sans-serif;
+        transition: 0.3s;
+      }
+
+      .field textarea {
+        min-height: 100px;
+        resize: vertical;
+      }
+
+      .field input:focus,
+      .field select:focus,
+      .field textarea:focus {
+        border-color: var(--red);
+        box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.08);
+      }
+
+      .form-note {
+        font-size: 9px;
+        color: #666;
+        line-height: 1.6;
+        margin-top: 15px;
+      }
+
+      .success {
+        display: none;
+        padding: 18px;
+        background: rgba(53, 230, 139, 0.08);
+        border: 1px solid rgba(53, 230, 139, 0.3);
+        color: var(--green);
+        margin-top: 15px;
+        font-size: 12px;
+      }
+
+      /* FAQ */
+      .faq {
+        background: #050505;
+      }
+
+      .faq-list {
+        max-width: 850px;
+        margin: 55px auto 0;
+      }
+
+      .faq-item {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .faq-question {
+        padding: 25px 0;
+        display: flex;
+        justify-content: space-between;
+        cursor: pointer;
+        font-family: "Barlow Condensed", sans-serif;
+        text-transform: uppercase;
+        font-size: 25px;
+      }
+
+      .faq-question span {
+        color: var(--red);
+        transition: 0.3s;
+      }
+
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        color: #777;
+        line-height: 1.8;
+        font-size: 13px;
+        transition: 0.4s;
+      }
+
+      .faq-item.open .faq-answer {
+        max-height: 150px;
+        padding-bottom: 25px;
+      }
+
+      .faq-item.open .faq-question span {
+        transform: rotate(45deg);
+      }
+
+      /* FOOTER */
+      footer {
+        padding: 70px 0 30px;
+        background: #030303;
+        border-top: 1px solid var(--line);
+      }
+
+      .footer-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 40px;
+      }
+
+      .footer-brand p {
+        color: #666;
+        font-size: 12px;
+        line-height: 1.8;
+        max-width: 300px;
+        margin-top: 15px;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 70px;
+      }
+
+      .footer-col h4 {
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+        color: #777;
+      }
+
+      .footer-col a {
+        display: block;
+        color: #bbb;
+        font-size: 12px;
+        margin-bottom: 11px;
+      }
+
+      .footer-bottom {
+        border-top: 1px solid var(--line);
+        margin-top: 60px;
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        color: #555;
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      /* REVEAL */
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* FLOATING CTA */
+      .floating-cta {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 900;
+        background: var(--red);
+        color: #fff;
+        border-radius: 50px;
+        padding: 14px 20px;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 800;
+        box-shadow: 0 15px 40px rgba(255, 59, 48, 0.35);
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 15px 40px rgba(255, 59, 48, 0.25);
+        }
+        50% {
+          box-shadow: 0 15px 55px rgba(255, 59, 48, 0.55);
+        }
+      }
+
+      /* MOBILE */
+      @media (max-width: 900px) {
+        .nav-links {
+          position: fixed;
+          inset: 70px 15px auto;
+          background: #101010;
+          padding: 25px;
+          flex-direction: column;
+          align-items: flex-start;
+          border: 1px solid var(--line);
+          transform: translateY(-20px);
+          opacity: 0;
+          pointer-events: none;
+        }
+
+        .nav-links.open {
+          transform: none;
+          opacity: 1;
+          pointer-events: auto;
+        }
+
+        .menu {
+          display: block;
+        }
+
+        .nav .btn {
+          display: none;
+        }
+
+        .intro-grid,
+        .testimonial-wrap,
+        .lead-grid {
+          grid-template-columns: 1fr;
+          gap: 50px;
+        }
+
+        .service-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .program-grid,
+        .price-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .price-card.featured {
+          transform: none;
+        }
+
+        .big-stats {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .gallery-grid {
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: 250px 250px 250px;
+        }
+
+        .gallery-item:first-child {
+          grid-row: span 2;
+        }
+
+        .footer-top {
+          flex-direction: column;
+        }
+
+        .hero h1 {
+          letter-spacing: -3px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        section {
+          padding: 80px 0;
+        }
+
+        .hero {
+          min-height: 850px;
+        }
+
+        .hero-content {
+          padding-top: 100px;
+        }
+
+        .hero h1 {
+          font-size: 82px;
+        }
+
+        .hero-stats {
+          gap: 25px;
+          flex-wrap: wrap;
+          margin-top: 50px;
+        }
+
+        .stat strong {
+          font-size: 35px;
+        }
+
+        .service-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .big-stats {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .big-stat {
+          padding: 15px;
+        }
+
+        .big-stat strong {
+          font-size: 55px;
+        }
+
+        .program {
+          height: 420px;
+        }
+
+        .gallery-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          grid-template-rows: 350px 220px 220px 220px;
+        }
+
+        .gallery-item:first-child {
+          grid-row: auto;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .form-box {
+          padding: 25px;
+        }
+
+        .footer-links {
+          gap: 35px;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .cursor,
+        .cursor-dot {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="preloader">
+      <div class="preloader-logo">POWER<span>.</span></div>
+      <div class="loader-line"><i></i></div>
+    </div>
+
+    <div class="cursor"></div>
+    <div class="cursor-dot"></div>
+
+    <header class="nav">
+      <div class="nav-inner">
+        <a href="#" class="logo">
+          <div class="logo-mark">P</div>
+          <div>
+            POWER FITNESS
+            <small>JAIPUR • RAJASTHAN</small>
+          </div>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#about">About</a>
+          <a href="#programs">Programs</a>
+          <a href="#membership">Membership</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="#contact" class="btn btn-primary">
+          <span>Book Free Trial →</span>
+        </a>
+
+        <button class="menu">☰</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-image"></div>
+        <div class="hero-bg"></div>
+
+        <div class="hero-content">
+          <div class="hero-kicker">
+            <i></i>
+            Jaipur's Serious Training Destination
+          </div>
+
+          <h1>
+            BUILD<br />
+            YOUR<br />
+            <em>POWER.</em>
+          </h1>
+
+          <p class="hero-sub">
+            Stop waiting for motivation. Start building the body, confidence and
+            discipline you've always wanted at Power Fitness Gym, Indira Gandhi
+            Nagar, Jaipur.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#contact" class="btn btn-primary">
+              <span>Start Your Transformation</span>
+            </a>
+
+            <a href="#programs" class="btn btn-outline">
+              <span>Explore Programs</span>
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>4.9<span style="color: #ffc857">★</span></strong>
+              <span>Google Rating</span>
+            </div>
+
+            <div class="stat">
+              <strong>21+</strong>
+              <span>Verified Reviews</span>
+            </div>
+
+            <div class="stat">
+              <strong>100%</strong>
+              <span>Commitment</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-side">INDIRA GANDHI NAGAR • JAIPUR</div>
+
+        <div class="scroll-indicator"></div>
+      </section>
+
+      <!-- MARQUEE -->
+      <div class="marquee">
+        <div class="marquee-track">
+          <div class="marquee-item">TRAIN HARD <span>✦</span></div>
+          <div class="marquee-item">STAY CONSISTENT <span>✦</span></div>
+          <div class="marquee-item">BECOME STRONGER <span>✦</span></div>
+          <div class="marquee-item">TRAIN HARD <span>✦</span></div>
+          <div class="marquee-item">STAY CONSISTENT <span>✦</span></div>
+          <div class="marquee-item">BECOME STRONGER <span>✦</span></div>
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <section class="intro" id="about">
+        <div class="container intro-grid">
+          <div class="intro-copy reveal">
+            <div class="section-tag">01 — THE POWER DIFFERENCE</div>
+
+            <h2 class="section-title">
+              MORE THAN<br />
+              A <span>GYM.</span>
+            </h2>
+
+            <p>
+              Power Fitness Gym is built for people who want results. Whether
+              your goal is building muscle, losing fat, improving strength or
+              simply becoming healthier, our environment is designed to keep you
+              moving forward.
+            </p>
+
+            <a href="#contact" class="btn btn-primary">
+              <span>Claim Your Free Trial →</span>
+            </a>
+          </div>
+
+          <div class="intro-card reveal">
+            <div class="intro-outline"></div>
+
+            <div class="intro-image">
+              <img
+                src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1200&q=85"
+                alt="Strength training"
+              />
+            </div>
+
+            <div class="experience-badge">
+              TRAIN<br />
+              HARD<br />
+              LIVE<br />
+              STRONG
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="services">
+        <div class="container">
+          <div class="reveal">
+            <div class="section-tag">02 — TRAINING SYSTEM</div>
+            <h2 class="section-title">
+              EVERYTHING<br />
+              YOU NEED TO <span>WIN.</span>
+            </h2>
+          </div>
+
+          <div class="service-grid reveal">
+            <div class="service">
+              <div class="service-number">01</div>
+              <h3>Strength</h3>
+              <p>
+                Build raw strength with progressive resistance training and
+                proper technique.
+              </p>
+            </div>
+
+            <div class="service">
+              <div class="service-number">02</div>
+              <h3>Fat Loss</h3>
+              <p>
+                Structured workouts designed to increase fitness, conditioning
+                and calorie expenditure.
+              </p>
+            </div>
+
+            <div class="service">
+              <div class="service-number">03</div>
+              <h3>Personal Training</h3>
+              <p>
+                Get focused coaching, accountability and personalized guidance
+                for your goals.
+              </p>
+            </div>
+
+            <div class="service">
+              <div class="service-number">04</div>
+              <h3>Conditioning</h3>
+              <p>
+                Push your stamina, athletic performance and mental toughness
+                with high-intensity sessions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BIG STATS -->
+      <section class="stats-section">
+        <div class="container big-stats">
+          <div class="big-stat reveal">
+            <strong data-count="4.9">0</strong>
+            <p>Google Rating</p>
+          </div>
+
+          <div class="big-stat reveal">
+            <strong data-count="21">0</strong>
+            <p>Public Reviews</p>
+          </div>
+
+          <div class="big-stat reveal">
+            <strong data-count="100">0</strong>
+            <p>Training Focus</p>
+          </div>
+
+          <div class="big-stat reveal">
+            <strong data-count="1">0</strong>
+            <p>Community</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROGRAMS -->
+      <section class="programs" id="programs">
+        <div class="container">
+          <div class="programs-head reveal">
+            <div>
+              <div class="section-tag">03 — PROGRAMS</div>
+              <h2 class="section-title">
+                FIND YOUR<br />
+                <span>MODE.</span>
+              </h2>
+            </div>
+
+            <p>
+              Different goals need different approaches. Choose the training
+              style that matches the person you're becoming.
+            </p>
+          </div>
+
+          <div class="program-grid">
+            <div class="program reveal">
+              <img
+                src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=85"
+                alt="Gym training"
+              />
+
+              <div class="program-overlay"></div>
+
+              <div class="program-info">
+                <small>01 / Build</small>
+                <h3>Muscle & Strength</h3>
+                <a href="#contact" class="btn btn-outline">
+                  <span>Enquire →</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="program reveal">
+              <img
+                src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1000&q=85"
+                alt="Fitness training"
+              />
+
+              <div class="program-overlay"></div>
+
+              <div class="program-info">
+                <small>02 / Transform</small>
+                <h3>Fat Loss</h3>
+                <a href="#contact" class="btn btn-outline">
+                  <span>Enquire →</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="program reveal">
+              <img
+                src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1000&q=85"
+                alt="Personal training"
+              />
+
+              <div class="program-overlay"></div>
+
+              <div class="program-info">
+                <small>03 / Perform</small>
+                <h3>Personal Training</h3>
+                <a href="#contact" class="btn btn-outline">
+                  <span>Enquire →</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEMBERSHIP -->
+      <section class="membership" id="membership">
+        <div class="container">
+          <div class="reveal">
+            <div class="section-tag">04 — MEMBERSHIP</div>
+            <h2 class="section-title">
+              PICK YOUR<br />
+              <span>POWER PLAN.</span>
+            </h2>
+          </div>
+
+          <div class="price-grid">
+            <div class="price-card reveal">
+              <h3>Starter</h3>
+              <div class="price">₹999 <span>/ month</span></div>
+
+              <ul class="features">
+                <li>Gym access</li>
+                <li>Basic equipment access</li>
+                <li>General workout guidance</li>
+                <li>Locker facilities</li>
+              </ul>
+
+              <a href="#contact" class="btn btn-outline">
+                <span>Ask About Starter</span>
+              </a>
+            </div>
+
+            <div class="price-card featured reveal">
+              <div class="popular">MOST POPULAR</div>
+
+              <h3>Power</h3>
+              <div class="price">₹1,499 <span>/ month</span></div>
+
+              <ul class="features">
+                <li>Unlimited gym access</li>
+                <li>Workout guidance</li>
+                <li>Progress tracking</li>
+                <li>Priority trainer support</li>
+                <li>Member community</li>
+              </ul>
+
+              <a href="#contact" class="btn btn-primary">
+                <span>Choose Power →</span>
+              </a>
+            </div>
+
+            <div class="price-card reveal">
+              <h3>Elite</h3>
+              <div class="price">₹2,999 <span>/ month</span></div>
+
+              <ul class="features">
+                <li>Everything in Power</li>
+                <li>Personal training</li>
+                <li>Goal-based programming</li>
+                <li>Nutrition guidance</li>
+                <li>Dedicated accountability</li>
+              </ul>
+
+              <a href="#contact" class="btn btn-outline">
+                <span>Ask About Elite</span>
+              </a>
+            </div>
+          </div>
+
+          <p style="color: #555; font-size: 10px; margin-top: 20px">
+            *Demo pricing shown for website presentation. Replace with actual
+            membership pricing.
+          </p>
+        </div>
+      </section>
+
+      <!-- REVIEWS -->
+      <section class="testimonials" id="reviews">
+        <div class="container testimonial-wrap">
+          <div class="reveal">
+            <div class="section-tag">05 — MEMBER LOVE</div>
+
+            <div class="rating">4.9 / 5</div>
+
+            <div class="stars">★★★★★</div>
+
+            <p style="color: #777; font-size: 12px">
+              Based on 21 public Google reviews
+            </p>
+          </div>
+
+          <div class="review-slider reveal">
+            <div class="review-item active">
+              <div class="review">
+                “Excellent facilities, well-trained and cooperative coach.”
+              </div>
+
+              <div class="reviewer">— Yogendra Kumar</div>
+            </div>
+
+            <div class="review-item">
+              <div class="review">“Very nice Power Fitness Gym.”</div>
+
+              <div class="reviewer">— Jitender Meena</div>
+            </div>
+
+            <div class="review-item">
+              <div class="review">
+                “Great experience. Good environment for training.”
+              </div>
+
+              <div class="reviewer">— Power Fitness Member</div>
+            </div>
+
+            <div class="slider-dots">
+              <button class="active"></button>
+              <button></button>
+              <button></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section class="gallery">
+        <div class="container">
+          <div class="reveal">
+            <div class="section-tag">06 — THE ENVIRONMENT</div>
+
+            <h2 class="section-title">
+              BUILT FOR<br />
+              <span>INTENSITY.</span>
+            </h2>
+          </div>
+
+          <div class="gallery-grid">
+            <div class="gallery-item reveal">
+              <img
+                src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1300&q=85"
+                alt="Modern gym"
+              />
+            </div>
+
+            <div class="gallery-item reveal">
+              <img
+                src="https://images.unsplash.com/photo-1579758629938-03607ccdbaba?auto=format&fit=crop&w=900&q=85"
+                alt="Workout"
+              />
+            </div>
+
+            <div class="gallery-item reveal">
+              <img
+                src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=900&q=85"
+                alt="Training"
+              />
+            </div>
+
+            <div class="gallery-item reveal">
+              <img
+                src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=85"
+                alt="Fitness"
+              />
+            </div>
+
+            <div class="gallery-item reveal">
+              <img
+                src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1200&q=85"
+                alt="Strength training"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta">
+        <div class="container cta-content reveal">
+          <div class="section-tag">READY?</div>
+
+          <h2>
+            YOUR<br />
+            <span>TURN.</span>
+          </h2>
+
+          <p>
+            One decision can change your routine. Come in, take a trial and see
+            what Power Fitness feels like for yourself.
+          </p>
+
+          <a href="#contact" class="btn btn-primary">
+            <span>Book My Free Trial →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- LEAD FORM -->
+      <section class="lead-section" id="contact">
+        <div class="container lead-grid">
+          <div class="lead-copy reveal">
+            <div class="section-tag">07 — GET STARTED</div>
+
+            <h2 class="section-title">
+              LET'S BUILD<br />
+              YOUR <span>POWER.</span>
+            </h2>
+
+            <p>
+              Leave your details and our team can contact you about membership,
+              a free trial or personal training.
+            </p>
+
+            <div class="lead-perks">
+              <div class="lead-perk">
+                <b>✓</b>
+                Free trial enquiry
+              </div>
+
+              <div class="lead-perk">
+                <b>✓</b>
+                No obligation
+              </div>
+
+              <div class="lead-perk">
+                <b>✓</b>
+                Personalized guidance
+              </div>
+            </div>
+          </div>
+
+          <div class="form-box reveal">
+            <h3>Book Your Free Trial</h3>
+
+            <form id="leadForm">
+              <div class="form-row">
+                <div class="field">
+                  <input
+                    required
+                    name="name"
+                    type="text"
+                    placeholder="Your Name"
+                  />
+                </div>
+
+                <div class="field">
+                  <input
+                    required
+                    name="phone"
+                    type="tel"
+                    placeholder="Phone Number"
+                  />
+                </div>
+              </div>
+
+              <div class="field">
+                <input
+                  required
+                  name="email"
+                  type="email"
+                  placeholder="Email Address"
+                />
+              </div>
+
+              <div class="field">
+                <select name="goal" required>
+                  <option value="">What is your goal?</option>
+                  <option>Build Muscle</option>
+                  <option>Lose Fat</option>
+                  <option>Get Stronger</option>
+                  <option>Personal Training</option>
+                  <option>General Fitness</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <textarea
+                  name="message"
+                  placeholder="Anything you'd like us to know?"
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%">
+                <span>Send My Enquiry →</span>
+              </button>
+
+              <div class="form-note">
+                By submitting this form you agree to be contacted regarding
+                Power Fitness Gym membership and trial information.
+              </div>
+
+              <div class="success" id="successMessage">
+                ✓ Thank you! Your enquiry has been recorded. Our team will
+                contact you shortly.
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq">
+        <div class="container">
+          <div style="text-align: center" class="reveal">
+            <div class="section-tag">08 — FAQ</div>
+            <h2 class="section-title">GOT <span>QUESTIONS?</span></h2>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item reveal">
+              <div class="faq-question">
+                Do you offer a trial?
+                <span>+</span>
+              </div>
+
+              <div class="faq-answer">
+                Yes. Use the enquiry form above to request information about a
+                trial visit and our team can guide you through the next step.
+              </div>
+            </div>
+
+            <div class="faq-item reveal">
+              <div class="faq-question">
+                Is personal training available?
+                <span>+</span>
+              </div>
+
+              <div class="faq-answer">
+                Personal training is highlighted as one of the key services on
+                this demo. Replace this text with the gym's exact trainer and PT
+                package information.
+              </div>
+            </div>
+
+            <div class="faq-item reveal">
+              <div class="faq-question">
+                Where are you located?
+                <span>+</span>
+              </div>
+
+              <div class="faq-answer">
+                Power Fitness Gym is listed at Indira Gandhi Nagar Sector-8, 8
+                HHM 30, Indira Gandhi Nagar, Ghati Karolan, Jaipur, Rajasthan
+                302017.
+              </div>
+            </div>
+
+            <div class="faq-item reveal">
+              <div class="faq-question">
+                How do I enquire about membership?
+                <span>+</span>
+              </div>
+
+              <div class="faq-answer">
+                Submit your name and phone number through the enquiry form. For
+                a production website, connect the form to your preferred CRM,
+                email or WhatsApp workflow.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <div class="logo">
+              <div class="logo-mark">P</div>
+
+              <div>
+                POWER FITNESS
+                <small>JAIPUR • RAJASTHAN</small>
+              </div>
+            </div>
+
+            <p>
+              Train harder. Move better. Become stronger. Power Fitness Gym,
+              Jaipur.
+            </p>
+          </div>
+
+          <div class="footer-links">
+            <div class="footer-col">
+              <h4>Explore</h4>
+              <a href="#about">About</a>
+              <a href="#programs">Programs</a>
+              <a href="#membership">Membership</a>
+              <a href="#reviews">Reviews</a>
+            </div>
+
+            <div class="footer-col">
+              <h4>Start</h4>
+              <a href="#contact">Free Trial</a>
+              <a href="#contact">Personal Training</a>
+              <a href="#contact">Membership</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 Power Fitness Gym</span>
+          <span>Indira Gandhi Nagar • Jaipur</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- FLOATING LEAD CTA -->
+    <a href="#contact" class="floating-cta"> Free Trial → </a>
+
+    <script>
+      /* =========================
+   PRELOADER
+========================= */
+
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          const loader = document.querySelector(".preloader");
+
+          loader.style.opacity = "0";
+          loader.style.pointerEvents = "none";
+          loader.style.transition = "opacity .6s";
+
+          setTimeout(() => loader.remove(), 700);
+        }, 1500);
+      });
+
+      /* =========================
+   NAVIGATION
+========================= */
+
+      const nav = document.querySelector(".nav");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+          nav.classList.add("scrolled");
+        } else {
+          nav.classList.remove("scrolled");
+        }
+      });
+
+      /* MOBILE MENU */
+
+      const menu = document.querySelector(".menu");
+      const navLinks = document.querySelector(".nav-links");
+
+      menu.addEventListener("click", () => {
+        navLinks.classList.toggle("open");
+      });
+
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+        });
+      });
+
+      /* =========================
+   CUSTOM CURSOR
+========================= */
+
+      const cursor = document.querySelector(".cursor");
+      const dot = document.querySelector(".cursor-dot");
+
+      document.addEventListener("mousemove", (e) => {
+        cursor.style.left = e.clientX + "px";
+        cursor.style.top = e.clientY + "px";
+
+        dot.style.left = e.clientX + "px";
+        dot.style.top = e.clientY + "px";
+      });
+
+      document
+        .querySelectorAll("a,button,input,select,textarea")
+        .forEach((el) => {
+          el.addEventListener("mouseenter", () => {
+            cursor.style.width = "45px";
+            cursor.style.height = "45px";
+          });
+
+          el.addEventListener("mouseleave", () => {
+            cursor.style.width = "20px";
+            cursor.style.height = "20px";
+          });
+        });
+
+      /* =========================
+   SCROLL REVEAL
+========================= */
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.12,
+        },
+      );
+
+      document.querySelectorAll(".reveal").forEach((el) => {
+        observer.observe(el);
+      });
+
+      /* =========================
+   COUNTERS
+========================= */
+
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+
+            const el = entry.target;
+            const target = parseFloat(el.dataset.count);
+            const decimal = target % 1 !== 0;
+
+            let start = 0;
+            const duration = 1500;
+            const startTime = performance.now();
+
+            function update(now) {
+              const progress = Math.min((now - startTime) / duration, 1);
+
+              const eased = 1 - Math.pow(1 - progress, 3);
+
+              const value = start + (target - start) * eased;
+
+              el.textContent = decimal ? value.toFixed(1) : Math.floor(value);
+
+              if (progress < 1) {
+                requestAnimationFrame(update);
+              }
+            }
+
+            requestAnimationFrame(update);
+
+            counterObserver.unobserve(el);
+          });
+        },
+        { threshold: 0.5 },
+      );
+
+      document.querySelectorAll("[data-count]").forEach((el) => {
+        counterObserver.observe(el);
+      });
+
+      /* =========================
+   REVIEW SLIDER
+========================= */
+
+      const reviews = document.querySelectorAll(".review-item");
+      const dots = document.querySelectorAll(".slider-dots button");
+
+      let currentReview = 0;
+
+      function showReview(index) {
+        reviews.forEach((item, i) => {
+          item.classList.toggle("active", i === index);
+        });
+
+        dots.forEach((dot, i) => {
+          dot.classList.toggle("active", i === index);
+        });
+
+        currentReview = index;
+      }
+
+      dots.forEach((dot, index) => {
+        dot.addEventListener("click", () => {
+          showReview(index);
+        });
+      });
+
+      setInterval(() => {
+        currentReview++;
+
+        if (currentReview >= reviews.length) {
+          currentReview = 0;
+        }
+
+        showReview(currentReview);
+      }, 5000);
+
+      /* =========================
+   FAQ
+========================= */
+
+      document.querySelectorAll(".faq-question").forEach((question) => {
+        question.addEventListener("click", () => {
+          const item = question.parentElement;
+
+          document.querySelectorAll(".faq-item").forEach((other) => {
+            if (other !== item) {
+              other.classList.remove("open");
+            }
+          });
+
+          item.classList.toggle("open");
+        });
+      });
+
+      /* =========================
+   LEAD FORM
+========================= */
+
+      const form = document.getElementById("leadForm");
+      const success = document.getElementById("successMessage");
+
+      /*
+  PRODUCTION SETUP:
+
+  Replace this with your form endpoint.
+
+  Example:
+  const LEAD_ENDPOINT = "YOUR_FORM_ENDPOINT";
+
+  For this demo, leads are saved locally so the website
+  works without a backend.
+*/
+
+      const LEAD_ENDPOINT = "";
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const button = form.querySelector("button");
+
+        const data = Object.fromEntries(new FormData(form).entries());
+
+        /*
+    Store demo lead locally.
+    Open DevTools → Application → Local Storage
+    to see captured enquiries.
+  */
+
+        const leads = JSON.parse(
+          localStorage.getItem("powerFitnessLeads") || "[]",
+        );
+
+        leads.push({
+          ...data,
+          submittedAt: new Date().toISOString(),
+        });
+
+        localStorage.setItem("powerFitnessLeads", JSON.stringify(leads));
+
+        /*
+    If a real endpoint is added,
+    submit the same lead there.
+  */
+
+        if (LEAD_ENDPOINT) {
+          try {
+            await fetch(LEAD_ENDPOINT, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: JSON.stringify(data),
+            });
+          } catch (error) {
+            console.log("Endpoint submission failed:", error);
+          }
+        }
+
+        button.querySelector("span").textContent = "Enquiry Received ✓";
+
+        success.style.display = "block";
+
+        form.reset();
+
+        setTimeout(() => {
+          button.querySelector("span").textContent = "Send My Enquiry →";
+        }, 4000);
+      });
+
+      /* =========================
+   PARALLAX HERO
+========================= */
+
+      window.addEventListener("scroll", () => {
+        const heroImage = document.querySelector(".hero-image");
+
+        if (window.scrollY < window.innerHeight) {
+          heroImage.style.transform = `scale(1.03) translateY(${window.scrollY * 0.12}px)`;
+        }
+      });
+
+      /* =========================
+   SMOOTH CTA MAGNETIC EFFECT
+========================= */
+
+      document.querySelectorAll(".btn").forEach((btn) => {
+        btn.addEventListener("mousemove", (e) => {
+          const rect = btn.getBoundingClientRect();
+
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+
+          btn.style.transform = `translate(${x * 0.08}px,${y * 0.08}px)`;
+        });
+
+        btn.addEventListener("mouseleave", () => {
+          btn.style.transform = "";
+        });
+      });
+    </script>
+  </body>
+</html>
